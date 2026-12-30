@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAppy: a robot that Skydive operates by clicking</title>
+<meta name="description" content="SHAppy is a small 3D-printed quadruped with an arm. An AI agent operates it by voice, through an ordinary web page.">
+<meta property="og:title" content="We gave Skydive a robot.">
+<meta property="og:description" content="An AI agent operates a small 3D-printed quadruped through an ordinary web page.">
+<meta property="og:url" content="https://saaan0721.github.io/shappy-robot/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://saaan0721.github.io/shappy-robot/media/poster-skydive.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <picture class="hero__photo"><source media="(max-width: 48rem)" srcset="media/hero-m-960.jpg" width="960" height="1075"><img src="media/hero-2560.jpg" srcset="media/hero-1280.jpg 1280w, media/hero-2560.jpg 2560w" sizes="100vw" width="2560" height="1440" alt="SHAppy lying in the snow, arm folded over a tray that holds a green cube" fetchpriority="high"></picture>
+  <nav class="container nav" aria-label="Main"><a class="mark" href="#top" aria-label="SHAppy, top of page">SHAppy</a><a href="#builds">Two builds</a></nav>
+  <div class="container hero__text">
+    <h1>We gave Skydive a robot.</h1>
+    <p class="lead">SHAppy is a small 3D-printed quadruped. An AI operates it by clicking.</p>
+    <p class="actions"><a class="btn btn--primary" href="#film">Watch the film</a><a class="btn" href="#screen">See its screen</a></p>
+  </div>
+</header>
+<main id="main">
+<section id="film" class="container film">
+  <video id="skydive" controls preload="none" playsinline poster="media/poster-click.jpg" width="1920" height="1080" aria-label="Skydive film, 1 minute 47 seconds"><source src="media/skydive-film.mp4" type="video/mp4"></video>
+  <p class="caption">Skydive is OpenAI’s computer-use agent. Here it gets a robot’s control page instead of a browser task. <span class="num">1:47</span>, with sound.</p>
+</section>
+
+<section class="container said">
+  <h2>Three sentences, one green cube.</h2>
+  <ol>
+    <li><figure><img src="media/reach-1200.jpg" srcset="media/reach-640.jpg 640w, media/reach-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, 100vw" width="1200" height="900" loading="lazy" alt="The arm reaching down toward a green cube on the snow"></figure>
+      <h3>“Pick up the green cube.”</h3><p>It clicks the cube in the front camera to walk there, lies down, unfolds the arm and grasps.</p><button class="jump" type="button" data-t="48">Play from <span class="num">0:48</span></button></li>
+    <li><figure><img src="media/tray-1200.jpg" srcset="media/tray-640.jpg 640w, media/tray-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, 100vw" width="1200" height="900" loading="lazy" alt="The gripper holding the cube over the tray on the robot’s back"></figure>
+      <h3>“Put it in the tray.”</h3><p>It presses Over tray, then Release. The tray rides on the robot’s back.</p><button class="jump" type="button" data-t="78">Play from <span class="num">1:18</span></button></li>
+    <li><figure><img src="media/stand-1200.jpg" srcset="media/stand-640.jpg 640w, media/stand-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, 100vw" width="1200" height="900" loading="lazy" alt="SHAppy standing in the snow with the cube in its tray"></figure>
+      <h3>“Stand up.”</h3><p>It presses Stand, and the robot gets up with the cube on board.</p><button class="jump" type="button" data-t="89">Play from <span class="num">1:29</span></button></li>
+  </ol>
+</section>
+
+<section id="screen" class="band--ink">
+  <div class="container">
+    <div class="split-head"><h2>One web page is the whole remote.</h2><p class="lead">Two cameras, the robot’s state and a few buttons. Skydive sees the pixels a person would.</p></div>
+    <figure><img src="media/ui-2400.jpg" srcset="media/ui-1200.jpg 1200w, media/ui-2400.jpg 2400w" sizes="(min-width: 90rem) 1312px, 100vw" width="2400" height="1422" loading="lazy" alt="SHAppy’s control page: front fisheye and wrist camera views, robot status, body and arm buttons, and an emergency stop">
+    <figcaption class="caption">The control page during the snow shoot. The green zone marks what the arm can reach.</figcaption></figure>
+  </div>
+</section>
+
+<section class="container who">
+  <h2>What the AI does, and what our code does.</h2>
+  <div class="sheet"><table>
+    <thead><tr><th scope="col">Task</th><th scope="col">Skydive</th><th scope="col">SHAppy’s own software</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Getting there</th><td data-l="Skydive">Clicks the object in the camera view</td><td data-l="SHAppy’s own software">Tracks it and walks there</td></tr>
+      <tr><th scope="row">Picking up</th><td data-l="Skydive">Clicks it in the wrist view, then Grasp</td><td data-l="SHAppy’s own software">Lines up, lowers and closes the gripper</td></tr>
+      <tr><th scope="row">Balance</th><td data-l="Skydive">Nothing</td><td data-l="SHAppy’s own software">A walking policy trained in simulation</td></tr>
+      <tr><th scope="row">What comes next</th><td data-l="Skydive">Reads the screen, picks a button</td><td data-l="SHAppy’s own software">Shows state, a hint and a written guide</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="builds" class="container builds">
+  <div class="split-head"><h2>One platform, two builds.</h2><p class="lead">The second robot swaps its feet for wheels.</p></div>
+  <video id="shappy" controls preload="none" playsinline poster="media/poster-shappy.jpg" width="1920" height="1080" aria-label="SHAppy film, 1 minute 30 seconds"><source src="media/shappy-film.mp4" type="video/mp4"></video>
+  <p class="caption">Both robots in the snow. <span class="num">1:30</span>, with sound.</p>
+  <table>
+    <thead><tr><th scope="col">Part</th><th scope="col">With an arm</th><th scope="col">On wheels</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Base</th><td data-l="With an arm">Pupper v3.5, twelve leg motors</td><td data-l="On wheels">The same</td></tr>
+      <tr><th scope="row">Touches the ground with</th><td data-l="With an arm">Four feet</td><td data-l="On wheels">Four wheels on newly printed shins</td></tr>
+      <tr><th scope="row">On its back</th><td data-l="With an arm">SO-101 arm, second camera, tray</td><td data-l="On wheels">Wheel electronics</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="limits"><div class="container">
+  <h2>What it can’t do yet.</h2>
+  <ul>
+    <li><h3>Walk and reach at once</h3><p>The arm only works while the robot is lying down.</p></li>
+    <li><h3>See obstacles</h3><p>It walks to the point that was clicked. We keep the path clear.</p></li>
+    <li><h3>Promise a success rate</h3><p>The films show it working. How often it does is not measured yet.</p></li>
+  </ul>
+</div></section>
+</main>
+<footer class="container foot">
+  <p class="foot__say">Built at the Information System Laboratory, Seoul National University.</p>
+  <div class="foot__meta">
+    <p>SHAppy builds on the open-source <a href="https://github.com/Nate711/pupperv3-monorepo">Pupper v3</a> robot and the <a href="https://github.com/TheRobotStudio/SO-ARM100">SO‑101</a> arm.</p>
+    <p>Skydive is a product of OpenAI, which did not make or sponsor this project.</p>
+    <p>Music: “Fire Place” by HoliznaCC0, and a track generated with ACE-Step.</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
+  const v = document.getElementById('skydive'), t = +b.dataset.t, go = () => { v.currentTime = t; v.play().catch(() => {}); };
+  v.scrollIntoView({ block: 'center' }); v.focus({ preventScroll: true });
+  if (v.readyState) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.preload = 'auto'; v.load(); }
+}));
+document.querySelectorAll('video').forEach((v) => v.addEventListener('play', () => document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause(); })));
+</script>
+</body>
+</html>
