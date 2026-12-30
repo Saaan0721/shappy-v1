@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHAppy: a robot that Skydive operates by clicking</title>
-<meta name="description" content="SHAppy is a small 3D-printed quadruped with an arm. An AI agent operates it by voice, through an ordinary web page.">
+<meta name="description" content="SHAppy is a small 3D-printed quadruped with an arm. You speak, and Skydive operates it through an ordinary web page. Zero-shot, in real time.">
 <meta property="og:title" content="We gave Skydive a robot.">
-<meta property="og:description" content="An AI agent operates a small 3D-printed quadruped through an ordinary web page.">
+<meta property="og:description" content="Zero-shot. Real time. All through a web page.">
 <meta property="og:url" content="https://saaan0721.github.io/shappy-v1/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://saaan0721.github.io/shappy-v1/media/poster-skydive.jpg">
@@ -15,16 +15,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero">
   <picture class="hero__photo"><source media="(max-width: 48rem)" srcset="media/hero-m-960.jpg" width="960" height="1075"><img src="media/hero-2560.jpg" srcset="media/hero-1280.jpg 1280w, media/hero-2560.jpg 2560w" sizes="100vw" width="2560" height="1440" alt="SHAppy lying in the snow, arm folded over a tray that holds a green cube" fetchpriority="high"></picture>
-  <nav class="container nav" aria-label="Main"><a class="mark" href="#top" aria-label="SHAppy, top of page">SHAppy</a><span class="nav__links"><a href="#builds">Two builds</a><a href="#contact">Contact</a></span></nav>
+  <nav class="container nav" aria-label="Main"><a class="mark" href="#top" aria-label="SHAppy, top of page">SHAppy</a><span class="nav__links"><a href="#robot">The robot</a><a href="#contact">Contact</a></span></nav>
   <div class="container hero__text">
     <h1>We gave Skydive a robot.</h1>
-    <p class="lead">SHAppy is a small 3D-printed quadruped. An AI operates it by clicking.</p>
-    <p class="actions"><a class="btn btn--primary" href="#film">Watch the film</a><a class="btn" href="#screen">See its screen</a></p>
+    <p class="lead">Zero-shot. Real time.<br>All through a web page.</p>
+    <p class="actions"><a class="btn btn--primary" href="#film">Watch the film</a><a class="btn" href="#how">How it works</a></p>
   </div>
 </header>
 <main id="main">
@@ -33,8 +34,36 @@
   <p class="caption">Skydive is OpenAI’s computer-use agent. Here it gets a robot’s control page instead of a browser task. <span class="num">1:47</span>, with sound.</p>
 </section>
 
+<section class="container prose">
+  <h2>AI learned to use a computer. So we made the robot a web page.</h2>
+  <div class="text">
+    <p>AI agents can now use a computer the way people do. They look at the screen, move the mouse and click. We wanted to know what happens when the thing on the screen is a robot.</p>
+    <p>So we put SHAppy, a small 3D-printed quadruped with an arm, behind an ordinary web page and handed it to Skydive, OpenAI’s computer-use agent. We told it to pick up a green cube. It did.</p>
+  </div>
+</section>
+
+<section id="how" class="band--ink">
+  <div class="container">
+    <div class="split-head"><h2>The web page is the interface.</h2><div class="text"><p>Skydive has no direct line to the robot. It gets the page a person would use: two camera views, the robot’s state and a set of buttons. It looks, then clicks.</p><p>That keeps the two sides apart. Any agent that can use a browser could try the same page, and so can a person.</p></div></div>
+    <figure><img src="media/ui-2400.jpg" srcset="media/ui-1200.jpg 1200w, media/ui-2400.jpg 2400w" sizes="(min-width: 90rem) 1312px, 100vw" width="2400" height="1422" loading="lazy" alt="SHAppy’s control page: front fisheye and wrist camera views, robot status, body and arm buttons, and an emergency stop">
+    <figcaption class="caption">The control page during the snow shoot. The green zone marks what the arm can reach.</figcaption></figure>
+  </div>
+</section>
+
+<section class="container skills">
+  <div class="split-head"><h2>The low-level skills were ready.</h2><div class="text"><p>Skydive never moves a motor. We built the skills first, tested them, and put each one behind a click. The agent’s job is to choose the right one at the right moment.</p></div></div>
+  <div data-loop><ul>
+    <li><video muted loop playsinline preload="none" poster="media/skill-walk.jpg" width="960" height="540" aria-label="Walk to a point"><source src="media/skill-walk.mp4" type="video/mp4"></video><h3>Walk to a point</h3><p>Click a spot in the front camera and SHAppy walks there.</p></li>
+    <li><video muted loop playsinline preload="none" poster="media/skill-arm.jpg" width="960" height="540" aria-label="Lie down and unfold"><source src="media/skill-arm.mp4" type="video/mp4"></video><h3>Lie down and unfold</h3><p>The body settles on the ground, then the arm opens.</p></li>
+    <li><video muted loop playsinline preload="none" poster="media/skill-grasp.jpg" width="960" height="540" aria-label="Grasp"><source src="media/skill-grasp.mp4" type="video/mp4"></video><h3>Grasp</h3><p>Click the object. The wrist lines up, the arm lowers, the gripper closes.</p></li>
+    <li><video muted loop playsinline preload="none" poster="media/skill-tray.jpg" width="960" height="540" aria-label="Load the tray"><source src="media/skill-tray.mp4" type="video/mp4"></video><h3>Load the tray</h3><p>The arm swings over the robot’s back and lets go.</p></li>
+    <li><video muted loop playsinline preload="none" poster="media/skill-stand.jpg" width="960" height="540" aria-label="Stand up"><source src="media/skill-stand.mp4" type="video/mp4"></video><h3>Stand up</h3><p>SHAppy gets back on its feet with the cube on board.</p></li>
+  </ul>
+  <button class="btn" type="button" data-loop-toggle>Pause clips</button></div>
+</section>
+
 <section class="container said">
-  <h2>Three sentences, one green cube.</h2>
+  <div class="split-head"><h2>Zero-shot: three sentences, one green cube.</h2><div class="text"><p>We did not fine-tune Skydive or show it demonstrations of this robot. It had a spoken sentence, the page and a short written guide on that page. From there it worked out which skills to use, and in what order.</p><p>Zero-shot describes those decisions. The skills underneath were built in advance.</p></div></div>
   <ol>
     <li><figure><img src="media/reach-1200.jpg" srcset="media/reach-640.jpg 640w, media/reach-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, 100vw" width="1200" height="900" loading="lazy" alt="The arm reaching down toward a green cube on the snow"></figure>
       <h3>“Pick up the green cube.”</h3><p>It clicks the cube in the front camera to walk there, lies down, unfolds the arm and grasps.</p><button class="jump" type="button" data-t="48">Play from <span class="num">0:48</span></button></li>
@@ -45,16 +74,13 @@
   </ol>
 </section>
 
-<section id="screen" class="band--ink">
-  <div class="container">
-    <div class="split-head"><h2>One web page is the whole remote.</h2><p class="lead">Two cameras, the robot’s state and a few buttons. Skydive sees the pixels a person would.</p></div>
-    <figure><img src="media/ui-2400.jpg" srcset="media/ui-1200.jpg 1200w, media/ui-2400.jpg 2400w" sizes="(min-width: 90rem) 1312px, 100vw" width="2400" height="1422" loading="lazy" alt="SHAppy’s control page: front fisheye and wrist camera views, robot status, body and arm buttons, and an emergency stop">
-    <figcaption class="caption">The control page during the snow shoot. The green zone marks what the arm can reach.</figcaption></figure>
-  </div>
-</section>
+<section class="limits"><div class="container real">
+  <h2>Real time, no speed-up.</h2>
+  <div class="text"><p>Every shot of the cube demonstration plays at the speed it was filmed. The clicks happen as fast as the agent makes them, and the steps as fast as the robot takes them.</p></div>
+</div></section>
 
 <section class="container who">
-  <h2>What the AI does, and what our code does.</h2>
+  <div class="split-head"><h2>Who decides, who moves.</h2><div class="text"><p>Skydive decides where to walk, what to grasp and which button comes next. SHAppy’s own software turns each click into motion. Walking uses a policy trained in simulation.</p></div></div>
   <div class="sheet"><table>
     <thead><tr><th scope="col">Task</th><th scope="col">Skydive</th><th scope="col">SHAppy’s own software</th></tr></thead>
     <tbody>
@@ -65,8 +91,11 @@
     </tbody>
   </table></div>
 </section>
-<section id="builds" class="container builds">
-  <div class="split-head"><h2>One platform, two builds.</h2><p class="lead">The second robot swaps its feet for wheels.</p></div>
+
+
+
+<section id="robot" class="container builds">
+  <div class="split-head"><h2>One platform, two builds.</h2><div class="text"><p>Both robots start from the open-source Pupper v3.5. One carries an arm and a tray. The other swaps its feet for wheels.</p></div></div>
   <video id="shappy" controls preload="none" playsinline poster="media/poster-shappy.jpg" width="1920" height="1080" aria-label="SHAppy film, 1 minute 30 seconds"><source src="media/shappy-film.mp4" type="video/mp4"></video>
   <p class="caption">Both robots in the snow. <span class="num">1:30</span>, with sound.</p>
   <table>
@@ -78,14 +107,14 @@
     </tbody>
   </table>
 </section>
-<section class="limits"><div class="container">
-  <h2>What it can’t do yet.</h2>
-  <ul>
-    <li><h3>Walk and reach at once</h3><p>The arm only works while the robot is lying down.</p></li>
-    <li><h3>See obstacles</h3><p>It walks to the point that was clicked. We keep the path clear.</p></li>
-    <li><h3>Promise a success rate</h3><p>The films show it working. How often it does is not measured yet.</p></li>
-  </ul>
-</div></section>
+<section class="container after">
+  <div><h2>What it can’t do yet.</h2><div class="text">
+    <p>The arm only works while the robot is lying down, so it cannot walk and reach at once.</p>
+    <p>It does not detect obstacles. It walks to the point that was clicked, and we keep the path clear.</p>
+    <p>The films show it working. We have not yet measured how often it does on the real robot.</p></div></div>
+  <div><h2>What’s next.</h2><div class="text">
+    <p>Today the object has to be in view. Next, we want SHAppy to search for it: stand up, turn, look around and go, without anyone moving the object into frame.</p></div></div>
+</section>
 </main>
 <footer id="contact" class="container foot">
   <p class="foot__say">Built at the Information System Laboratory, Seoul National University.</p>
@@ -102,7 +131,14 @@ document.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click',
   v.scrollIntoView({ block: 'center' }); v.focus({ preventScroll: true });
   if (v.readyState) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.preload = 'auto'; v.load(); }
 }));
-document.querySelectorAll('video').forEach((v) => v.addEventListener('play', () => document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause(); })));
+document.querySelectorAll('[data-loop]').forEach((el) => {
+  const btn = el.querySelector('[data-loop-toggle]'); let held = matchMedia('(prefers-reduced-motion: reduce)').matches; const seen = new Set();
+  const sync = () => { el.querySelectorAll('video').forEach((v) => (seen.has(v) && !held ? v.play().catch(() => {}) : v.pause())); btn.textContent = held ? 'Play clips' : 'Pause clips'; };
+  btn.addEventListener('click', () => { held = !held; sync(); });
+  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); sync(); }, { threshold: 0.3 });
+  el.querySelectorAll('video').forEach((v) => io.observe(v));
+});
+document.querySelectorAll('video[controls]').forEach((v) => v.addEventListener('play', () => document.querySelectorAll('video[controls]').forEach((o) => { if (o !== v) o.pause(); })));
 </script>
 </body>
 </html>
