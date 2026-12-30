@@ -29,6 +29,7 @@ img, video { width: 100%; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .mark { font: 600 var(--text-lg)/1 var(--font-display); text-decoration: none; }
 .hero__text { position: relative; margin-block: auto; padding-block: var(--space-xl) var(--space-3xl); color: var(--color-ink); }
+.sky { width: clamp(72px, 7vw, 104px); height: auto; margin-bottom: var(--space-lg); }
 .hero h1 { max-width: 9ch; letter-spacing: -0.035em; line-height: 0.95; }
 .hero .lead { margin-top: var(--space-lg); max-width: 30ch; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
